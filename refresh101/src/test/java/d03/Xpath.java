@@ -12,7 +12,7 @@ public class Xpath {
 
         // xpath id
         driver.findElement(By.xpath("//input[@id='small-searchterms']")).sendKeys("iphone");
-        
+
         // xpath child
         driver.findElement(By.xpath("//form/button[@type='submit']")).click();
 
