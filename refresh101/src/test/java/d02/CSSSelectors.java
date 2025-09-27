@@ -1,4 +1,4 @@
-package do2;
+package d02;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
