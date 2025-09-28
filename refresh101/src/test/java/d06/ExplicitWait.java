@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 public class ExplicitWait {
 
@@ -28,10 +29,15 @@ public class ExplicitWait {
         actions.moveToElement(targetElement).perform();
 
         // Apply explicit wait
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[contains(text(),'Camera & photo ')]")));
+        // Can apply action methods such as .click(), .sendKeys, etc..
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[contains(text(),'Camera & photo ')]"))).click();
 
-        driver.findElement(By.xpath("//a[contains(text(),'Camera & photo ')]")).click();
-
+        // Can also get web element or elements
+        List<WebElement> listItems = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//h2[@class='product-title']/a")));
+        for (WebElement item : listItems) {
+            System.out.println(item.getText());
+        }
+        
         Thread.sleep(3000);
 
         driver.quit();
