@@ -37,6 +37,8 @@ public class Navigate {
         driver.navigate().to(url);
         Thread.sleep(3000);
 
+        driver.navigate().refresh();
+
         driver.quit();
 
         /*
