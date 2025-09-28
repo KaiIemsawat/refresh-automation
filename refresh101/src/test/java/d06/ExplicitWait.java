@@ -37,7 +37,7 @@ public class ExplicitWait {
         for (WebElement item : listItems) {
             System.out.println(item.getText());
         }
-        
+
         Thread.sleep(3000);
 
         driver.quit();
