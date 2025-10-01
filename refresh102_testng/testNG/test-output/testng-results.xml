@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-09-29T16:05:02 EDT" name="All Test Suite" finished-at="2025-09-29T16:05:13 EDT" duration-ms="10951">
+  <suite started-at="2025-09-29T20:17:15 EDT" name="All Test Suite" finished-at="2025-09-29T20:17:22 EDT" duration-ms="7206">
     <groups>
     </groups>
-    <test started-at="2025-09-29T16:05:02 EDT" name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/refresh102_testng/testNG/src/test/java/d01/Test001.java" finished-at="2025-09-29T16:05:13 EDT" duration-ms="10951">
-      <class name="d01.Test001">
-        <test-method signature="openApp()[pri:0, instance:d01.Test001@18ce0030]" started-at="2025-09-29T16:05:02 EDT" name="openApp" finished-at="2025-09-29T16:05:10 EDT" duration-ms="7418" status="PASS">
+    <test started-at="2025-09-29T20:17:15 EDT" name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/refresh102_testng/testNG/src/test/java/d02/test002AnnotationDemos.java" finished-at="2025-09-29T20:17:22 EDT" duration-ms="7206">
+      <class name="d02.test002AnnotationDemos">
+        <test-method is-config="true" signature="launch()[pri:0, instance:d02.test002AnnotationDemos@418e7838]" started-at="2025-09-29T20:17:15 EDT" name="launch" finished-at="2025-09-29T20:17:20 EDT" duration-ms="4545" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- openApp -->
-        <test-method signature="login()[pri:1, instance:d01.Test001@18ce0030]" started-at="2025-09-29T16:05:10 EDT" name="login" finished-at="2025-09-29T16:05:13 EDT" duration-ms="3247" status="PASS">
+        </test-method> <!-- launch -->
+        <test-method signature="admin()[pri:1, instance:d02.test002AnnotationDemos@418e7838]" started-at="2025-09-29T20:17:20 EDT" name="admin" finished-at="2025-09-29T20:17:21 EDT" duration-ms="1038" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- login -->
-        <test-method signature="teardown()[pri:2, instance:d01.Test001@18ce0030]" started-at="2025-09-29T16:05:13 EDT" name="teardown" finished-at="2025-09-29T16:05:13 EDT" duration-ms="229" status="PASS">
+        </test-method> <!-- admin -->
+        <test-method signature="adminHeader()[pri:2, instance:d02.test002AnnotationDemos@418e7838]" started-at="2025-09-29T20:17:21 EDT" name="adminHeader" finished-at="2025-09-29T20:17:22 EDT" depends-on-methods="d02.test002AnnotationDemos.admin" duration-ms="1469" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adminHeader -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:d02.test002AnnotationDemos@418e7838]" started-at="2025-09-29T20:17:22 EDT" name="teardown" finished-at="2025-09-29T20:17:22 EDT" duration-ms="123" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- teardown -->
-      </class> <!-- d01.Test001 -->
-    </test> <!-- /Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/refresh102_testng/testNG/src/test/java/d01/Test001.java -->
+      </class> <!-- d02.test002AnnotationDemos -->
+    </test> <!-- /Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/refresh102_testng/testNG/src/test/java/d02/test002AnnotationDemos.java -->
   </suite> <!-- All Test Suite -->
 </testng-results>
