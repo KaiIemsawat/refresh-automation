@@ -32,7 +32,7 @@ public class test002AnnotationDemos {
         Assert.assertTrue(driver.findElement(By.xpath("//a[@class='oxd-main-menu-item']")).isDisplayed());
     }
 
-    @Test(priority = 2, dependsOnMethods = "admin")
+    @Test(priority = 2, dependsOnMethods = "admin") // In case of multiple dependencies, use {"", ""}
     void adminHeader() throws InterruptedException {
         Thread.sleep(1000);
         driver.findElement(By.xpath("//a[@class='oxd-main-menu-item']")).click();

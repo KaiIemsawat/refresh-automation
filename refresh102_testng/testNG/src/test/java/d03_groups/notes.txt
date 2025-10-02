@@ -1,0 +1,3 @@
+To create xml test file from multiple classes
+select all needed class
+right click, then create xml
