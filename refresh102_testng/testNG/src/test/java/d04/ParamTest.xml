@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="All Test Suite">
-    <test verbose="2" preserve-order="true"
-          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/refresh102_testng/testNG/src/test/java/d04/ParamTest.java">
+<!--parallel make tests run at the same time-->
+<suite name="All Test Suite" parallel="tests">
+    <test verbose="2" thread-count="5" name="firefox test">
         <parameter name="browser" value="firefox" />
         <classes>
-            <class name="d04.ParamTest">
-                <methods>
-                    <include name="testLogo"/>
-                    <include name="testTitle"/>
-                    <include name="testUrl"/>
-                </methods>
-            </class>
+            <class name="d04.ParamTest" />
+        </classes>
+    </test>
+
+    <test verbose="2" thread-count="5" name="chrome test">
+        <parameter name="browser" value="chrome" />
+        <classes>
+            <class name="d04.ParamTest" />
         </classes>
     </test>
 </suite>
