@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true"
+          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/refresh102_testng/testNG/src/test/java/d05_POM/LoginTest_2.java">
+        <classes>
+            <class name="d05_POM.LoginTest_2" />
+        </classes>
+    </test>
+</suite>
