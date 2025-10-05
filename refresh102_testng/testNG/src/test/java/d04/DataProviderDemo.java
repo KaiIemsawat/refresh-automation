@@ -54,7 +54,10 @@ public class DataProviderDemo {
         driver.quit();
     }
 
-    @DataProvider(name = "dp")
+    @DataProvider(
+            name = "dp"
+            , indices = {0, 4} // Test only specific data
+    )
     public Object[][] loginData() {
         Object[][] data = {
                 {"admin","Admin123"},
