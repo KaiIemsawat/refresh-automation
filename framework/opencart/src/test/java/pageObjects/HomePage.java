@@ -10,14 +10,25 @@ public class HomePage extends BasePage {
         super(driver);
     }
 
-    @FindBy(xpath = "//span[contains(text(),'My Account')]/parent::a")
-    WebElement myAccountDropMenu;
+    @FindBy(xpath = "//input[@name='username']")
+    WebElement usernameInput;
 
-    @FindBy(xpath = "//a[contains(text(),'Register')]")
-    WebElement registerBtn;
+    @FindBy(xpath = "//input[@name='password']")
+    WebElement passwordInput;
+
+    @FindBy(xpath = "//button[@type='submit']")
+    WebElement loginBtn;
 
     // Actions
-    public void clickMyAccountDropMenu() {myAccountDropMenu.click();}
+    public void inputUsername(String username) {
+        usernameInput.sendKeys(username);
+    }
 
-    public void clickRegister() {registerBtn.click();}
+    public void inputPassword(String password) {
+        passwordInput.sendKeys(password);
+    }
+
+    public void login() {
+        loginBtn.click();
+    }
 }
