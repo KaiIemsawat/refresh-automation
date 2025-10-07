@@ -11,24 +11,7 @@ import pageObjects.HomePage;
 
 import java.time.Duration;
 
-public class TC001_login {
-
-    WebDriver driver;
-
-    @BeforeClass
-    void setup() {
-        driver = new  ChromeDriver();
-        driver.manage().deleteAllCookies(); // optional but good to have
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-
-        driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
-        driver.manage().window().maximize();
-    }
-
-    @AfterClass
-    void tearDown() {
-        driver.quit();
-    }
+public class TC001_login extends BaseClass {
 
     @Test
     public void verifyAccountRegistration() {
