@@ -1,27 +1,36 @@
 package testCases;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import pageObjects.DashboardPage;
 import pageObjects.HomePage;
-
-import java.time.Duration;
 
 public class TC001_login extends BaseClass {
 
     @Test
     public void verifyAccountRegistration() {
-        HomePage homePage = new HomePage(driver);
 
-        homePage.inputUsername("Admin");
-        homePage.inputPassword("admin123");
-        homePage.login();
+        logger.info("**** STARTING TC001_LOGIN ****");
 
-        DashboardPage dashboardPage = new DashboardPage(driver);
-        Assert.assertTrue(dashboardPage.getAdminSideBtn().isDisplayed());
+        try {
+
+            HomePage homePage = new HomePage(driver);
+
+            homePage.inputUsername("Admin");
+            homePage.inputPassword("admin123");
+            homePage.login();
+            logger.info("**** INPUT CREDENTIALS AND SUBMITTING LOG IN ****");
+
+            logger.info("**** LOGGING IN ****");
+
+            DashboardPage dashboardPage = new DashboardPage(driver);
+
+            logger.info("**** VALIDATING ****");
+            Assert.assertTrue(dashboardPage.getAdminSideBtn().isDisplayed());
+        } catch (Exception e) {
+            logger.error("Test Failed...");
+            logger.debug("Debug logs..");
+            Assert.fail();
+        }
     }
 }

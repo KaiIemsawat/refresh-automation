@@ -1,18 +1,11 @@
 package testCases;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 import pageObjects.AddEmployeePage;
 import pageObjects.HomePage;
 import pageObjects.PersonalDetailsPage;
 import pageObjects.PimPage;
-
-import java.time.Duration;
 
 public class TC002_CreateNewEmployee extends BaseClass {
 
