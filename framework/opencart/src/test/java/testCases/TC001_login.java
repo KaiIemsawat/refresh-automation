@@ -5,19 +5,32 @@ import org.testng.annotations.Test;
 import pageObjects.DashboardPage;
 import pageObjects.HomePage;
 
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Properties;
+
 public class TC001_login extends BaseClass {
 
+    Properties properties;
+
     @Test
-    public void verifyAccountRegistration() {
+    public void verifyAccountRegistration() throws IOException {
 
         logger.info("**** STARTING TC001_LOGIN ****");
+
+        try (FileReader file = new FileReader("./src/test/resources/config.properties")) {
+            properties = new Properties();
+            properties.load(file);
+        }
 
         try {
 
             HomePage homePage = new HomePage(driver);
 
-            homePage.inputUsername("Admin");
-            homePage.inputPassword("admin123");
+            // get credentials from config.properties
+            homePage.inputUsername(properties.getProperty("username"));
+            homePage.inputPassword(properties.getProperty("password"));
+
             homePage.login();
             logger.info("**** INPUT CREDENTIALS AND SUBMITTING LOG IN ****");
 
