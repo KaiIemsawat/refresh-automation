@@ -1,16 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!--<suite name="All Test Suite">-->
+<!--    <test verbose="2" preserve-order="true"-->
+<!--          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/framework/opencart/src/test/java/testCases/TC001_login.java">-->
+<!--        <classes>-->
+<!--            <class name="testCases.TC001_login" />-->
+<!--        </classes>-->
+<!--    </test>-->
+<!--    <test verbose="2" preserve-order="true"-->
+<!--          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/framework/opencart/src/test/java/testCases/TC002_CreateNewEmployee.java">-->
+<!--        <classes>-->
+<!--            <class name="testCases.TC002_CreateNewEmployee" />-->
+<!--        </classes>-->
+<!--    </test>-->
+<!--    <test verbose="2" preserve-order="true"-->
+<!--          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/framework/opencart/src/test/java/testCases/TC003_LoginDDT.java">-->
+<!--        <classes>-->
+<!--            <class name="testCases.TC003_LoginDDT" />-->
+<!--        </classes>-->
+<!--    </test>-->
+<!--</suite>-->
+
 <suite name="All Test Suite">
-    <test verbose="2" preserve-order="true"
-          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/framework/opencart/src/test/java/testCases/TC001_login.java">
+    <test name="OpenCart Test Suite" verbose="2" preserve-order="true">
         <classes>
             <class name="testCases.TC001_login" />
-        </classes>
-    </test>
-    <test verbose="2" preserve-order="true"
-          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/framework/opencart/src/test/java/testCases/TC002_CreateNewEmployee.java">
-        <classes>
             <class name="testCases.TC002_CreateNewEmployee" />
+            <class name="testCases.TC003_LoginDDT" />
         </classes>
     </test>
 </suite>

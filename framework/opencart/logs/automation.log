@@ -1,13 +1,9 @@
-2025-10-11 14:45:03.493 [main] INFO  org.testng.internal.Utils - [Utils] MethodGroupsHelper.collectMethodsByGroup() took 0 ms.
-2025-10-11 14:45:03.500 [main] INFO  org.testng.internal.Utils - [Utils] MethodGroupsHelper.sortMethods() took 0 ms.
-2025-10-11 14:45:03.500 [main] INFO  org.testng.internal.Utils - [Utils] MethodGroupsHelper.collectMethodsByGroup() took 0 ms.
-2025-10-11 14:45:03.500 [main] INFO  org.testng.internal.Utils - [Utils] MethodGroupsHelper.sortMethods() took 0 ms.
-2025-10-11 14:45:03.503 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
-  /Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/framework/opencart/src/test/java/xmlTesting/testng.xml
-
-2025-10-11 14:45:03.514 [main] INFO  org.testng.internal.Utils - [Utils] DynamicGraphHelper.createDynamicGraph() took 4 ms.
-2025-10-11 14:45:24.916 [main] INFO  testCases.TC001_login - **** STARTING TC001_LOGIN ****
-2025-10-11 14:45:28.561 [main] INFO  testCases.TC001_login - **** INPUT CREDENTIALS AND SUBMITTING LOG IN ****
-2025-10-11 14:45:28.561 [main] INFO  testCases.TC001_login - **** LOGGING IN ****
-2025-10-11 14:45:28.562 [main] INFO  testCases.TC001_login - **** VALIDATING ****
-2025-10-11 14:45:33.379 [main] INFO  org.testng.internal.Utils - [TestNG] Time taken by org.testng.internal.ExitCodeListener@7ff2b8d2: 0 ms
+2025-10-12 19:31:38.422 [main] INFO  testCases.TC003_LoginDDT - **** LOGGING IN ****
+2025-10-12 19:31:38.425 [main] INFO  testCases.TC003_LoginDDT - **** VALIDATING ****
+2025-10-12 19:31:48.446 [main] ERROR testCases.TC003_LoginDDT - Test Failed...
+2025-10-12 19:31:48.446 [main] DEBUG testCases.TC003_LoginDDT - Debug logs..
+2025-10-12 19:31:48.448 [main] INFO  testCases.TC003_LoginDDT - **** STARTING TC003_LOGIN_DDT ****
+2025-10-12 19:31:49.138 [main] INFO  testCases.TC003_LoginDDT - **** INPUT CREDENTIALS AND SUBMITTING LOG IN ****
+2025-10-12 19:31:49.138 [main] INFO  testCases.TC003_LoginDDT - **** LOGGING IN ****
+2025-10-12 19:31:49.138 [main] INFO  testCases.TC003_LoginDDT - **** VALIDATING ****
+2025-10-12 19:31:49.577 [main] INFO  org.testng.internal.Utils - [TestNG] Time taken by org.testng.internal.ExitCodeListener@2a53f215: 0 ms
