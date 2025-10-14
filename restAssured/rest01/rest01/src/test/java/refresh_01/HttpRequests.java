@@ -37,7 +37,8 @@ public class HttpRequests {
                 .header("x-api-key", "reqres-free-v1")
                 .body(data)
                 .when().post("https://reqres.in/api/users")
-                .jsonPath().getInt("id");
+                .jsonPath()
+                .getInt("id");
     }
 
     @Test(priority = 3, dependsOnMethods = "createUser")

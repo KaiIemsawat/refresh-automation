@@ -1,0 +1,17 @@
+{
+    "name": "jsonfiles",
+    "version": "1.0.0",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "json-demo": "json-server --watch students.json"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "description": "",
+    "dependencies": {
+        "json-server": "^1.0.0-beta.3"
+    }
+}
