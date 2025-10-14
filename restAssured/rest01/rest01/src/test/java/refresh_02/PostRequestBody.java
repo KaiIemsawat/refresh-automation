@@ -44,7 +44,8 @@ public class PostRequestBody {
 
         id = given()
                 .contentType("application/json")
-                .body(data)
+//                .body(data) // for Hashmap method
+                .body(data.toString()) // for JSONObject method
                 .when().post("http://localhost:3000/students")
                 .jsonPath().get("id");
     }
