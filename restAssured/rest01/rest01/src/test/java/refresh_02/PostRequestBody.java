@@ -1,5 +1,6 @@
 package refresh_02;
 
+import org.json.JSONObject;
 import org.testng.annotations.Test;
 
 import java.util.HashMap;
@@ -20,14 +21,21 @@ public class PostRequestBody {
      * ----- BEFORE USING THIS CLASS -----
      * make sure run 'npm run json-demo' from 'jsonfiles' directory
      */
-    // Using Hashmap
 
     String id;
 
     @Test(priority = 1)
     public void testPostUsingHashmap() {
-        HashMap<String, Object> data = new HashMap<>();
+        // Using Hashmap
+//        HashMap<String, Object> data = new HashMap<>();
+//        data.put("name", "Biscuit");
+//        data.put("location", "Groveton");
+//        data.put("phone", "703-123-456");
+//        String[] courseArr = {"C", "C++", ".Net"};
+//        data.put("courses", courseArr);
 
+        // Using JSONObject
+        JSONObject data = new JSONObject();
         data.put("name", "Biscuit");
         data.put("location", "Groveton");
         data.put("phone", "703-123-456");
