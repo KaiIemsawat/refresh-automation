@@ -1,0 +1,8 @@
+{
+  "name" : "Biscuit",
+  "location" : "Fairfax",
+  "phone" : "703-321-1234",
+  "course" : [
+    "C", "C++", "C#"
+  ]
+}

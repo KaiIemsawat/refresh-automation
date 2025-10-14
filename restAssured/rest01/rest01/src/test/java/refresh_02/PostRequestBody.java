@@ -24,28 +24,46 @@ public class PostRequestBody {
 
     String id;
 
-    @Test(priority = 1)
-    public void testPostUsingHashmap() {
-        // Using Hashmap
-//        HashMap<String, Object> data = new HashMap<>();
+//    @Test(priority = 1)
+//    public void testPostUsingHashmap() {
+//        // Using Hashmap
+////        HashMap<String, Object> data = new HashMap<>();
+////        data.put("name", "Biscuit");
+////        data.put("location", "Groveton");
+////        data.put("phone", "703-123-456");
+////        String[] courseArr = {"C", "C++", ".Net"};
+////        data.put("courses", courseArr);
+//
+//        // Using JSONObject
+//        JSONObject data = new JSONObject();
 //        data.put("name", "Biscuit");
 //        data.put("location", "Groveton");
 //        data.put("phone", "703-123-456");
 //        String[] courseArr = {"C", "C++", ".Net"};
 //        data.put("courses", courseArr);
+//
+//        id = given()
+//                .contentType("application/json")
+////                .body(data) // for Hashmap method
+//                .body(data.toString()) // for JSONObject method
+//                .when().post("http://localhost:3000/students")
+//                .jsonPath().get("id");
+//    }
 
-        // Using JSONObject
-        JSONObject data = new JSONObject();
-        data.put("name", "Biscuit");
-        data.put("location", "Groveton");
-        data.put("phone", "703-123-456");
-        String[] courseArr = {"C", "C++", ".Net"};
-        data.put("courses", courseArr);
+    @Test(priority = 1)
+    public void testPostUsingPojo() {
+
+        // Using POJO
+        Pojo_PostRequest data = new Pojo_PostRequest();
+        data.setName("Biscuit");
+        data.setLocation("Fairfax");
+        data.setPhone("703-321-1234");
+        String[] coursesArr = {"C", "C++"};
+        data.setCourses(coursesArr);
 
         id = given()
                 .contentType("application/json")
-//                .body(data) // for Hashmap method
-                .body(data.toString()) // for JSONObject method
+                .body(data) // for Hashmap and Pojo method
                 .when().post("http://localhost:3000/students")
                 .jsonPath().get("id");
     }
@@ -58,7 +76,7 @@ public class PostRequestBody {
                 .log().all();
     }
 
-    @Test(priority = 3,dependsOnMethods = "testPostUsingHashmap" )
+    @Test(priority = 3,dependsOnMethods = "testPostUsingPojo" )
     public void getCreatedStudent() {
         given()
                 .when().get("http://localhost:3000/students/" + id)
@@ -66,7 +84,7 @@ public class PostRequestBody {
                 .log().all();
     }
 
-    @Test(priority = 4, dependsOnMethods = "testPostUsingHashmap")
+    @Test(priority = 4, dependsOnMethods = "testPostUsingPojo")
     void deleteTesting() {
         System.out.println(id);
         given()
