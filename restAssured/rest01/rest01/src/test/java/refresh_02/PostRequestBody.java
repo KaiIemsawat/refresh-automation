@@ -1,8 +1,12 @@
 package refresh_02;
 
 import org.json.JSONObject;
+import org.json.JSONTokener;
 import org.testng.annotations.Test;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.util.HashMap;
 
 import static io.restassured.RestAssured.*;
@@ -24,42 +28,22 @@ public class PostRequestBody {
 
     String id;
 
-//    @Test(priority = 1)
-//    public void testPostUsingHashmap() {
-//        // Using Hashmap
-////        HashMap<String, Object> data = new HashMap<>();
-////        data.put("name", "Biscuit");
-////        data.put("location", "Groveton");
-////        data.put("phone", "703-123-456");
-////        String[] courseArr = {"C", "C++", ".Net"};
-////        data.put("courses", courseArr);
-//
-//        // Using JSONObject
-//        JSONObject data = new JSONObject();
-//        data.put("name", "Biscuit");
-//        data.put("location", "Groveton");
-//        data.put("phone", "703-123-456");
-//        String[] courseArr = {"C", "C++", ".Net"};
-//        data.put("courses", courseArr);
-//
-//        id = given()
-//                .contentType("application/json")
-////                .body(data) // for Hashmap method
-//                .body(data.toString()) // for JSONObject method
-//                .when().post("http://localhost:3000/students")
-//                .jsonPath().get("id");
-//    }
-
     @Test(priority = 1)
-    public void testPostUsingPojo() {
+    public void testPostUsingJsonFile() throws FileNotFoundException {
 
-        // Using POJO
-        Pojo_PostRequest data = new Pojo_PostRequest();
-        data.setName("Biscuit");
-        data.setLocation("Fairfax");
-        data.setPhone("703-321-1234");
-        String[] coursesArr = {"C", "C++"};
-        data.setCourses(coursesArr);
+        // Using External Json file
+        // To get the file
+        File file = new File("./src/test/java/refresh_02/body.json");
+
+        // To read the file
+        FileReader fileReader = new FileReader(file);
+
+        // JSONTokener takes a raw JSON string as input and breaks it down into individual tokens
+        // (like strings, numbers, booleans, null, and structural characters such as brackets and braces).
+        JSONTokener jsonTokener = new JSONTokener(fileReader);
+
+        // Convert to json format
+        JSONObject data = new JSONObject(jsonTokener);
 
         id = given()
                 .contentType("application/json")
@@ -76,7 +60,7 @@ public class PostRequestBody {
                 .log().all();
     }
 
-    @Test(priority = 3,dependsOnMethods = "testPostUsingPojo" )
+    @Test(priority = 3,dependsOnMethods = "testPostUsingJsonFile" )
     public void getCreatedStudent() {
         given()
                 .when().get("http://localhost:3000/students/" + id)
@@ -84,7 +68,7 @@ public class PostRequestBody {
                 .log().all();
     }
 
-    @Test(priority = 4, dependsOnMethods = "testPostUsingPojo")
+    @Test(priority = 4, dependsOnMethods = "testPostUsingJsonFile")
     void deleteTesting() {
         System.out.println(id);
         given()

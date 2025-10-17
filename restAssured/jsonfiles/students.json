@@ -30,6 +30,11 @@
         "JavaScript",
         "Java"
       ]
+    },
+    {
+      "id": "8998",
+      "empty": false,
+      "mapType": "java.util.HashMap"
     }
   ]
 }
