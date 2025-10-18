@@ -1,0 +1,126 @@
+{
+    "store": {
+        "book": [
+            {
+                "author": "George Orwell",
+                "category": "Fiction",
+                "price": 15.99,
+                "title": "1984"
+            },
+            {
+                "author": "Harper Lee",
+                "category": "Classic",
+                "price": 12.49,
+                "title": "To Kill a Mockingbird"
+            },
+            {
+                "author": "J.K. Rowling",
+                "category": "Fantasy",
+                "price": 29.99,
+                "title": "Harry Potter and the Sorcerer’s Stone"
+            },
+            {
+                "author": "J.R.R. Tolkien",
+                "category": "Fantasy",
+                "price": 25.5,
+                "title": "The Hobbit"
+            },
+            {
+                "author": "F. Scott Fitzgerald",
+                "category": "Classic",
+                "price": 10.99,
+                "title": "The Great Gatsby"
+            },
+            {
+                "author": "Dan Brown",
+                "category": "Thriller",
+                "price": 18.75,
+                "title": "The Da Vinci Code"
+            },
+            {
+                "author": "Yuval Noah Harari",
+                "category": "History",
+                "price": 22.0,
+                "title": "Sapiens: A Brief History of Humankind"
+            },
+            {
+                "author": "Michelle Obama",
+                "category": "Biography",
+                "price": 21.99,
+                "title": "Becoming"
+            },
+            {
+                "author": "Stephen King",
+                "category": "Horror",
+                "price": 19.49,
+                "title": "The Shining"
+            },
+            {
+                "author": "Paulo Coelho",
+                "category": "Philosophy",
+                "price": 14.89,
+                "title": "The Alchemist"
+            },
+            {
+                "author": "Jane Austen",
+                "category": "Romance",
+                "price": 11.75,
+                "title": "Pride and Prejudice"
+            },
+            {
+                "author": "Mark Manson",
+                "category": "Self-Help",
+                "price": 17.99,
+                "title": "The Subtle Art of Not Giving a F*ck"
+            },
+            {
+                "author": "Ernest Hemingway",
+                "category": "Classic",
+                "price": 13.25,
+                "title": "The Old Man and the Sea"
+            },
+            {
+                "author": "Malcolm Gladwell",
+                "category": "Psychology",
+                "price": 20.5,
+                "title": "Outliers: The Story of Success"
+            },
+            {
+                "author": "George R.R. Martin",
+                "category": "Fantasy",
+                "price": 27.95,
+                "title": "A Game of Thrones"
+            },
+            {
+                "author": "J.D. Salinger",
+                "category": "Classic",
+                "price": 12.99,
+                "title": "The Catcher in the Rye"
+            },
+            {
+                "author": "Stephen Hawking",
+                "category": "Science",
+                "price": 23.99,
+                "title": "A Brief History of Time"
+            },
+            {
+                "author": "Agatha Christie",
+                "category": "Mystery",
+                "price": 14.49,
+                "title": "Murder on the Orient Express"
+            },
+            {
+                "author": "Ralph Ellison",
+                "category": "Fiction",
+                "price": 16.0,
+                "title": "Invisible Man"
+            },
+            {
+                "author": "Gabriel García Márquez",
+                "category": "Magical Realism",
+                "price": 18.99,
+                "title": "One Hundred Years of Solitude"
+            }
+        ]
+    }
+}

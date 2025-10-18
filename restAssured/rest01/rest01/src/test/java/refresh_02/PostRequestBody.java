@@ -23,7 +23,7 @@ public class PostRequestBody {
 
     /*
      * ----- BEFORE USING THIS CLASS -----
-     * make sure run 'npm run json-demo' from 'jsonfiles' directory
+     * make sure run 'npm run json-student-demo' from 'jsonfiles' directory
      */
 
     String id;
