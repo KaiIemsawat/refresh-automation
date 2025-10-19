@@ -1,5 +1,6 @@
 package refresh_04;
 
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -51,5 +52,23 @@ public class ParsingJsonResponseData {
 
         String title = res.jsonPath().get("book[3].title").toString(); // By default, it will return as Object
         Assert.assertEquals(title, "The Hobbit");
+    }
+
+    @Test
+    void testCountNumberOfBook() {
+        Response res = given()
+                .when()
+                .get("http://localhost:3000/store")
+                .then()
+                .statusCode(200)
+                // .extract().response(); <-- to get information from response
+                .extract()
+                .response();
+
+        int bookCount = res.jsonPath().getList("book").size();
+
+        System.out.println("Total book count : " + bookCount);
+
+        Assert.assertEquals(bookCount, 20);
     }
 }
