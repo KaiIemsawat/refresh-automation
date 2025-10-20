@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true"
+          name="/Users/kaiiemsawat/Documents/dojo/Project/YouTubeProject/Automation/SDET-QA/basic-automation/restAssured/rest01/rest01/src/test/java/refresh_06_ApiChaining">
+        <classes>
+            <!-- Will run by order top to bottom-->
+            <class name="refresh_06_ApiChaining.CreateUser" />
+            <class name="refresh_06_ApiChaining.GetUser" />
+            <class name="refresh_06_ApiChaining.UpdateUser" />
+            <class name="refresh_06_ApiChaining.DeleteUser" />
+        </classes>
+    </test>
+</suite>
