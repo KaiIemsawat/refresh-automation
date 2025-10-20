@@ -1,7 +1,9 @@
 package refresh_04;
 
+import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
+import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -14,7 +16,7 @@ public class ParsingJsonResponseData {
     @Test
     void testJsonResponse1() {
         given()
-                .contentType("Content-Type.JSON")
+                .contentType(ContentType.JSON)
                 .when()
                 .get("http://localhost:3000/store")
                 .then()
@@ -26,7 +28,7 @@ public class ParsingJsonResponseData {
     @Test
     void testJsonResponse2() {
         Response res = given()
-                .contentType("ContentType.JSON")
+                .contentType(ContentType.JSON)
                 .when()
                 .get("http://localhost:3000/store");
 
@@ -36,7 +38,7 @@ public class ParsingJsonResponseData {
     @Test
     void testJsonResponse3() {
         Response res = given()
-                .contentType("ContentType.JSON")
+                .contentType(ContentType.JSON)
                 .when()
                 .get("http://localhost:3000/store");
 
@@ -46,12 +48,29 @@ public class ParsingJsonResponseData {
     @Test
     void testJsonResponse4() {
         Response res = given()
-                .contentType("ContentType.JSON")
+                .contentType(ContentType.JSON)
                 .when()
                 .get("http://localhost:3000/store");
 
         String title = res.jsonPath().get("book[3].title").toString(); // By default, it will return as Object
         Assert.assertEquals(title, "The Hobbit");
+    }
+
+    @Test
+    void testJsonResponse5() {
+        Response res = given()
+                .contentType(ContentType.JSON)
+                .when()
+                .get("http://localhost:3000/store");
+
+        JSONObject jsonObject = new JSONObject(res.asString()); // asString() not toString()
+        double totalPrice = 0.0;
+        for (int i = 0; i < jsonObject.getJSONArray("book").length(); i++) {
+            // Get Sting value then convert to double
+            double bookPrice = Double.parseDouble(jsonObject.getJSONArray("book").getJSONObject(i).get("price").toString());
+            totalPrice += bookPrice;
+        }
+        Assert.assertEquals(totalPrice, 369.98);
     }
 
     @Test
