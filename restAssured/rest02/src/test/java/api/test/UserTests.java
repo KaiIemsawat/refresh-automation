@@ -47,9 +47,9 @@ public class UserTests {
     public void testUpdateUserByName() throws InterruptedException {
         Thread.sleep(5000); // If run to fast, the data might not be collected in database yet
 
-        // Update data using faker
         System.out.println("USERNAME :: " + userPayload.getUsername());
 
+        // Update data using faker
         userPayload.setFirstName(faker.name().firstName());
         userPayload.setLastName(faker.name().lastName());
         userPayload.setEmail(faker.internet().emailAddress());
@@ -60,5 +60,14 @@ public class UserTests {
         response.then().log().all();
 
         Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test(priority = 4)
+    public void testDeleteUserByName() throws InterruptedException {
+        Thread.sleep(5000); // If run to fast, the data might not be collected in database yet
+        System.out.println("USERNAME :: " + userPayload.getUsername());
+
+        Response response = UserEndPoints.deleteUser(this.userPayload.getUsername());
+        Assert.assertEquals(response.getStatusCode(), 204);
     }
 }
