@@ -27,7 +27,17 @@ public class UserTests {
     @Test(priority = 1)
     public void testCreateUser() {
         Response response = UserEndpoint.createUser(userPayload);
+        System.out.println("----- TEST 1 -----");
         response.then().log().all();
+        userPayload.setId(response.jsonPath().getInt("id"));
         Assert.assertEquals(response.getStatusCode(), 201);
+    }
+
+    @Test(priority = 2)
+    public void testGetUser() {
+        Response response = UserEndpoint.getUser(this.userPayload.getId());
+        System.out.println("----- TEST 2 -----");
+        response.then().log().all();
+        Assert.assertEquals(response.jsonPath().getString("name"), userPayload.getName());
     }
 }

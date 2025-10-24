@@ -19,4 +19,15 @@ public class UserEndpoint {
                 .post(Routes.post_url);
         return response;
     }
+
+    public static Response getUser(int userId) {
+        Response response = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Bearer " + BearerToken.getToken())
+                .pathParams("user_id", userId)
+                .when()
+                .get(Routes.get_url);
+        return response;
+    }
 }
