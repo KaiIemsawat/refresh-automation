@@ -32,8 +32,8 @@ public class Authentications {
 
     @Test
     void testBearerTokenAuthentication() {
-        // Add 'TXQ' at the end
-        String bearerToken = "ghp_mUt2fbTFCE5OtLHyO7P3yd7Me9cHT6091";
+        /* Add git hub bearer */
+        String bearerToken = "git hub secret hre!!!!";
 
         given()
                 .header("Authorization", "Bearer " + bearerToken)
