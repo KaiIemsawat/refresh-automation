@@ -33,11 +33,27 @@ public class UserTests {
         Assert.assertEquals(response.getStatusCode(), 201);
     }
 
-    @Test(priority = 2)
+    @Test(priority = 2, dependsOnMethods = "testCreateUser")
     public void testGetUser() {
         Response response = UserEndpoint.getUser(this.userPayload.getId());
         System.out.println("----- TEST 2 -----");
         response.then().log().all();
         Assert.assertEquals(response.jsonPath().getString("name"), userPayload.getName());
     }
+
+    @Test(priority = 3, dependsOnMethods = {"testCreateUser", "testGetUser"})
+    public void testUpdateUser() {
+        System.out.println("----- TEST 3 -----");
+
+        userPayload.setName(faker.name().name());
+        userPayload.setEmail(faker.internet().emailAddress());
+        userPayload.setGender("female");
+        userPayload.setStatus("inactive");
+        Response response = UserEndpoint.updateUser(this.userPayload.getId(), userPayload);
+        response.then().log().all();
+
+        Assert.assertEquals(response.jsonPath().getInt("id"), userPayload.getId());
+    }
+
+    
 }

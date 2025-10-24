@@ -30,4 +30,16 @@ public class UserEndpoint {
                 .get(Routes.get_url);
         return response;
     }
+
+    public static Response updateUser(int userId, User userPayload) {
+        Response response = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Bearer " + BearerToken.getToken())
+                .pathParams("user_id", userId)
+                .body(userPayload)
+                .when()
+                .put(Routes.update_url);
+        return response;
+    }
 }
