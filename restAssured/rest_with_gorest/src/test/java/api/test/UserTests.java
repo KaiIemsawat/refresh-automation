@@ -55,5 +55,5 @@ public class UserTests {
         Assert.assertEquals(response.jsonPath().getInt("id"), userPayload.getId());
     }
 
-    
+
 }
