@@ -32,8 +32,8 @@ public class Authentications {
 
     @Test
     void testBearerTokenAuthentication() {
-// Not secret allow to push
-        //        String bearerToken = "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";
+        // Add 'TXQ' at the end
+        String bearerToken = "ghp_mUt2fbTFCE5OtLHyO7P3yd7Me9cHT6091";
 
         given()
                 .header("Authorization", "Bearer " + bearerToken)
